@@ -1,0 +1,624 @@
+{
+  "$defs": {
+    "AIAnnotation": {
+      "additionalProperties": false,
+      "description": "Optional AI-assisted commentary. Never alters deterministic fields.",
+      "properties": {
+        "label": {
+          "default": "AI-assisted",
+          "title": "Label",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "text"
+      ],
+      "title": "AIAnnotation",
+      "type": "object"
+    },
+    "Confidence": {
+      "description": "How sure RepoTruth is that the finding is a real problem.",
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "description": "One traceable piece of evidence.",
+      "properties": {
+        "excerpt": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Repository-relative POSIX path.",
+          "title": "File"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "note": {
+          "description": "What this evidence shows.",
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "note"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "description": "Observed facts come from repository bytes; inferred ones are interpretations.",
+      "enum": [
+        "observed",
+        "inferred"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "description": "A single explainable audit result.",
+      "properties": {
+        "ai_notes": {
+          "items": {
+            "$ref": "#/$defs/AIAnnotation"
+          },
+          "title": "Ai Notes",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expected": {
+          "title": "Expected",
+          "type": "string"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File"
+        },
+        "id": {
+          "description": "Deterministic identifier, stable across runs.",
+          "title": "Id",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "string"
+        },
+        "remediation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remediation"
+        },
+        "reproducibility": {
+          "title": "Reproducibility",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The thing being checked (path, package, command).",
+          "title": "Subject"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "rule_id",
+        "rule_version",
+        "severity",
+        "status",
+        "title",
+        "explanation",
+        "expected",
+        "observed",
+        "evidence",
+        "confidence",
+        "reproducibility"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "GitInfo": {
+      "additionalProperties": false,
+      "description": "Repository metadata read directly from ``.git`` (no git executable is run).",
+      "properties": {
+        "branch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Branch"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit"
+        },
+        "detached": {
+          "default": false,
+          "title": "Detached",
+          "type": "boolean"
+        },
+        "worktree": {
+          "default": false,
+          "title": "Worktree",
+          "type": "boolean"
+        }
+      },
+      "title": "GitInfo",
+      "type": "object"
+    },
+    "RuleOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "findings": {
+          "default": 0,
+          "title": "Findings",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ran",
+            "disabled",
+            "not_applicable",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "name",
+        "version",
+        "status"
+      ],
+      "title": "RuleOutcome",
+      "type": "object"
+    },
+    "ScanMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "config_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Config Source"
+        },
+        "duration_seconds": {
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "git": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GitInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        },
+        "python_version": {
+          "title": "Python Version",
+          "type": "string"
+        },
+        "root": {
+          "title": "Root",
+          "type": "string"
+        },
+        "skipped": {
+          "items": {
+            "$ref": "#/$defs/SkippedEntry"
+          },
+          "title": "Skipped",
+          "type": "array"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/$defs/ScanStats"
+        },
+        "strict": {
+          "title": "Strict",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "root",
+        "started_at",
+        "duration_seconds",
+        "platform",
+        "python_version",
+        "strict"
+      ],
+      "title": "ScanMetadata",
+      "type": "object"
+    },
+    "ScanStats": {
+      "additionalProperties": false,
+      "properties": {
+        "claims_checked": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Claims Checked",
+          "type": "object"
+        },
+        "config_files_parsed": {
+          "default": 0,
+          "title": "Config Files Parsed",
+          "type": "integer"
+        },
+        "directories_indexed": {
+          "default": 0,
+          "title": "Directories Indexed",
+          "type": "integer"
+        },
+        "entries_skipped": {
+          "default": 0,
+          "title": "Entries Skipped",
+          "type": "integer"
+        },
+        "files_indexed": {
+          "default": 0,
+          "title": "Files Indexed",
+          "type": "integer"
+        },
+        "manifests_parsed": {
+          "default": 0,
+          "title": "Manifests Parsed",
+          "type": "integer"
+        },
+        "markdown_documents": {
+          "default": 0,
+          "title": "Markdown Documents",
+          "type": "integer"
+        }
+      },
+      "title": "ScanStats",
+      "type": "object"
+    },
+    "Severity": {
+      "description": "How much a finding matters when it is not VERIFIED.",
+      "enum": [
+        "INFO",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SkippedEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "SkippedEntry",
+      "type": "object"
+    },
+    "Status": {
+      "description": "Outcome of checking a claim or inspecting a file.",
+      "enum": [
+        "VERIFIED",
+        "CONTRADICTED",
+        "UNVERIFIABLE",
+        "WARNING",
+        "ERROR",
+        "NOT_APPLICABLE"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "by_file": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By File",
+          "type": "object"
+        },
+        "by_rule": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Rule",
+          "type": "object"
+        },
+        "by_severity": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Severity",
+          "type": "object"
+        },
+        "by_status": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Status",
+          "type": "object"
+        },
+        "failing_findings": {
+          "title": "Failing Findings",
+          "type": "integer"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "total_findings": {
+          "title": "Total Findings",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_findings",
+        "failing_findings",
+        "passed",
+        "by_severity",
+        "by_status",
+        "by_rule",
+        "by_file"
+      ],
+      "title": "Summary",
+      "type": "object"
+    },
+    "ToolInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "repotruth",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "default": "0.1.0",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "title": "ToolInfo",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Top-level JSON document. ``schema_version`` changes only on breaking changes.",
+  "properties": {
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "metadata": {
+      "$ref": "#/$defs/ScanMetadata"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/RuleOutcome"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/Summary"
+    },
+    "tool": {
+      "$ref": "#/$defs/ToolInfo"
+    }
+  },
+  "required": [
+    "metadata",
+    "summary",
+    "rules",
+    "findings"
+  ],
+  "title": "RepoTruth audit report",
+  "type": "object"
+}

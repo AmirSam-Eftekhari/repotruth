@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repotruth"
+dynamic = ["version"]
+description = "Evidence-based auditor that checks whether a repository's documentation agrees with its code, manifests and layout."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "RepoTruth contributors" }]
+keywords = ["documentation", "audit", "readme", "consistency", "linter"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "pydantic>=2.5",
+    "jinja2>=3.1",
+    "PyYAML>=6.0",
+    "packaging>=23.2",
+    "pathspec>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "hypothesis>=6.100",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "bandit>=1.7",
+    "pre-commit>=3.7",
+    "types-PyYAML",
+    "build>=1.2",
+]
+
+[project.scripts]
+repotruth = "repotruth.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/AmirSam-Eftekhari/repotruth"
+Issues = "https://github.com/AmirSam-Eftekhari/repotruth/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "repotruth.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+repotruth = ["py.typed", "reporters/templates/*", "schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+markers = [
+    "security: security-focused tests",
+    "needs_typer: tests that require typer and rich to be installed",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["repotruth"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "PTH", "RUF"]
+ignore = ["RUF012", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/repotruth"]
+plugins = ["pydantic.mypy"]
+
+[tool.bandit]
+exclude_dirs = ["tests"]

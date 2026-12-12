@@ -1,0 +1,551 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "repotruth",
+    "version": "0.1.0"
+  },
+  "metadata": {
+    "root": "demo-repo",
+    "started_at": "2026-12-11T20:42:39+00:00",
+    "duration_seconds": 0.0,
+    "platform": "(redacted)",
+    "python_version": "3.13.18",
+    "strict": false,
+    "config_source": null,
+    "git": null,
+    "stats": {
+      "files_indexed": 5,
+      "directories_indexed": 3,
+      "markdown_documents": 2,
+      "manifests_parsed": 2,
+      "config_files_parsed": 1,
+      "entries_skipped": 0,
+      "claims_checked": {
+        "constraint_conflicts": 1,
+        "declared_requirements": 4,
+        "files_parsed": 3,
+        "install_commands": 2,
+        "links": 2,
+        "metadata_references": 2,
+        "path_references": 2,
+        "python_version_claims": 1,
+        "test_commands": 1
+      }
+    },
+    "skipped": [],
+    "notes": []
+  },
+  "summary": {
+    "total_findings": 10,
+    "failing_findings": 9,
+    "passed": false,
+    "by_severity": {
+      "INFO": 0,
+      "LOW": 1,
+      "MEDIUM": 4,
+      "HIGH": 5,
+      "CRITICAL": 0
+    },
+    "by_status": {
+      "VERIFIED": 0,
+      "CONTRADICTED": 8,
+      "UNVERIFIABLE": 0,
+      "WARNING": 1,
+      "ERROR": 1,
+      "NOT_APPLICABLE": 0
+    },
+    "by_rule": {
+      "RT001": 1,
+      "RT002": 2,
+      "RT003": 1,
+      "RT004": 2,
+      "RT005": 1,
+      "RT010": 1,
+      "RT013": 1,
+      "RT014": 1
+    },
+    "by_file": {
+      "README.md": 7,
+      "pyproject.toml": 1,
+      "requirements-dev.txt": 2
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "RT001",
+      "name": "broken-internal-link",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 1,
+      "error": null
+    },
+    {
+      "rule_id": "RT002",
+      "name": "missing-referenced-path",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 2,
+      "error": null
+    },
+    {
+      "rule_id": "RT003",
+      "name": "python-version-claim",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 1,
+      "error": null
+    },
+    {
+      "rule_id": "RT004",
+      "name": "install-command-target",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 2,
+      "error": null
+    },
+    {
+      "rule_id": "RT005",
+      "name": "invalid-requirement",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 1,
+      "error": null
+    },
+    {
+      "rule_id": "RT006",
+      "name": "missing-dependency-manifest",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 0,
+      "error": null
+    },
+    {
+      "rule_id": "RT007",
+      "name": "unavailable-local-dependency",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 0,
+      "error": null
+    },
+    {
+      "rule_id": "RT008",
+      "name": "unanalyzable-file",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 0,
+      "error": null
+    },
+    {
+      "rule_id": "RT009",
+      "name": "documented-config-key",
+      "version": "1.0.0",
+      "status": "not_applicable",
+      "findings": 0,
+      "error": null
+    },
+    {
+      "rule_id": "RT010",
+      "name": "test-command-consistency",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 1,
+      "error": null
+    },
+    {
+      "rule_id": "RT011",
+      "name": "cli-command-consistency",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 0,
+      "error": null
+    },
+    {
+      "rule_id": "RT012",
+      "name": "documented-version-pin",
+      "version": "1.0.0",
+      "status": "not_applicable",
+      "findings": 0,
+      "error": null
+    },
+    {
+      "rule_id": "RT013",
+      "name": "manifest-constraint-conflict",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 1,
+      "error": null
+    },
+    {
+      "rule_id": "RT014",
+      "name": "project-metadata-reference",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 1,
+      "error": null
+    },
+    {
+      "rule_id": "RT015",
+      "name": "obsolete-documentation-reference",
+      "version": "1.0.0",
+      "status": "ran",
+      "findings": 0,
+      "error": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "RT005-40da4d64c7",
+      "rule_id": "RT005",
+      "rule_version": "1.0.0",
+      "severity": "HIGH",
+      "status": "ERROR",
+      "title": "Invalid requirement 'bad req!!'",
+      "explanation": "pip and build tools will reject this declaration: Expected semicolon (after name with no version specifier) or end\n    bad req!!\n        ^",
+      "file": "requirements-dev.txt",
+      "line": 2,
+      "subject": "bad req!!",
+      "expected": "A valid PEP 508 requirement",
+      "observed": "bad req!!",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "Invalid requirement declaration",
+          "file": "requirements-dev.txt",
+          "line": 2,
+          "excerpt": "bad req!!"
+        }
+      ],
+      "remediation": "Correct the requirement string to valid PEP 508 syntax.",
+      "confidence": "HIGH",
+      "reproducibility": "Run `repotruth audit <path> --only RT005` (rule version 1.0.0). Open requirements-dev.txt:2 and compare it with the repository contents.",
+      "ai_notes": []
+    },
+    {
+      "id": "RT004-cc51a24300",
+      "rule_id": "RT004",
+      "rule_version": "1.0.0",
+      "severity": "HIGH",
+      "status": "CONTRADICTED",
+      "title": "Documented requirements file 'requirements.txt' not found",
+      "explanation": "'pip install -r' would fail because the requirements file does not exist.",
+      "file": "README.md",
+      "line": 7,
+      "subject": "-r requirements.txt",
+      "expected": "'requirements.txt' exists",
+      "observed": "State: missing",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "Documented install command",
+          "file": "README.md",
+          "line": 7,
+          "excerpt": "pip install -r requirements.txt"
+        },
+        {
+          "kind": "observed",
+          "note": "Paths looked up: 'requirements.txt'",
+          "file": null,
+          "line": null,
+          "excerpt": null
+        }
+      ],
+      "remediation": "Correct the documented command, or add the missing requirements file, packaging metadata or optional-dependency group.",
+      "confidence": "HIGH",
+      "reproducibility": "Run `repotruth audit <path> --only RT004` (rule version 1.0.0). Check whether requirements.txt exists.",
+      "ai_notes": []
+    },
+    {
+      "id": "RT004-e9489eab0b",
+      "rule_id": "RT004",
+      "rule_version": "1.0.0",
+      "severity": "HIGH",
+      "status": "CONTRADICTED",
+      "title": "Extra [docs] is not declared",
+      "explanation": "pip would warn that the project does not provide this extra and skip it.",
+      "file": "README.md",
+      "line": 8,
+      "subject": ".[dev,docs]",
+      "expected": "Extras docs in optional-dependencies / extras_require",
+      "observed": "Declared extras: dev",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "Documented install command",
+          "file": "README.md",
+          "line": 8,
+          "excerpt": "pip install -e .[dev,docs]"
+        },
+        {
+          "kind": "observed",
+          "note": "Packaging metadata found",
+          "file": "pyproject.toml",
+          "line": null,
+          "excerpt": null
+        },
+        {
+          "kind": "inferred",
+          "note": "Extra names are compared after PEP 503 normalisation.",
+          "file": null,
+          "line": null,
+          "excerpt": null
+        }
+      ],
+      "remediation": "Declare the extra under [project.optional-dependencies] or fix the command.",
+      "confidence": "HIGH",
+      "reproducibility": "Run `repotruth audit <path> --only RT004` (rule version 1.0.0). Open README.md:8 and compare it with the repository contents.",
+      "ai_notes": []
+    },
+    {
+      "id": "RT014-6ad7c16bca",
+      "rule_id": "RT014",
+      "rule_version": "1.0.0",
+      "severity": "HIGH",
+      "status": "CONTRADICTED",
+      "title": "Entry point 'demo' targets missing module 'pkg.cli'",
+      "explanation": "The console script would fail on import because the module is absent.",
+      "file": "pyproject.toml",
+      "line": 10,
+      "subject": "pkg.cli:main",
+      "expected": "One of pkg/cli.py, pkg/cli/__init__.py, src/pkg/cli.py, src/pkg/cli/__init__.py exists",
+      "observed": "Module file not found",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "Entry point demo = pkg.cli:main",
+          "file": "pyproject.toml",
+          "line": 10,
+          "excerpt": "demo = \"pkg.cli:main\""
+        },
+        {
+          "kind": "observed",
+          "note": "Searched pkg/cli.py, pkg/cli/__init__.py, src/pkg/cli.py, src/pkg/cli/__init__.py",
+          "file": null,
+          "line": null,
+          "excerpt": null
+        }
+      ],
+      "remediation": "Fix the entry-point target or add the module (check src/ layout).",
+      "confidence": "MEDIUM",
+      "reproducibility": "Run `repotruth audit <path> --only RT014` (rule version 1.0.0). Open pyproject.toml:10 and compare it with the repository contents.",
+      "ai_notes": []
+    },
+    {
+      "id": "RT013-b80498e884",
+      "rule_id": "RT013",
+      "rule_version": "1.0.0",
+      "severity": "HIGH",
+      "status": "CONTRADICTED",
+      "title": "Conflicting constraints for 'requests'",
+      "explanation": "'>=2.31' in pyproject.toml and '==2.0' in requirements-dev.txt cannot both be satisfied.",
+      "file": "requirements-dev.txt",
+      "line": 1,
+      "subject": "requests",
+      "expected": "Compatible constraints",
+      "observed": ">=2.31 vs ==2.0",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "First declaration",
+          "file": "pyproject.toml",
+          "line": 5,
+          "excerpt": "dependencies = [\"requests>=2.31\"]"
+        },
+        {
+          "kind": "observed",
+          "note": "Conflicting declaration",
+          "file": "requirements-dev.txt",
+          "line": 1,
+          "excerpt": "requests==2.0"
+        }
+      ],
+      "remediation": "Make the constraints agree, ideally by declaring each dependency once.",
+      "confidence": "HIGH",
+      "reproducibility": "Run `repotruth audit <path> --only RT013` (rule version 1.0.0). Open requirements-dev.txt:1 and compare it with the repository contents.",
+      "ai_notes": []
+    },
+    {
+      "id": "RT003-9a07638a7d",
+      "rule_id": "RT003",
+      "rule_version": "1.0.0",
+      "severity": "MEDIUM",
+      "status": "CONTRADICTED",
+      "title": "Docs say Python 3.8+ but the package requires 3.10+",
+      "explanation": "The documentation promises support for Python 3.8, but requires-python '>=3.10' rejects versions below 3.10.",
+      "file": "README.md",
+      "line": 2,
+      "subject": "python>=3.8",
+      "expected": "Minimum Python 3.8 (documentation)",
+      "observed": "Minimum Python 3.10 (>=3.10)",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "Documentation states Python 3.8+",
+          "file": "README.md",
+          "line": 2,
+          "excerpt": "Requires Python 3.8+."
+        },
+        {
+          "kind": "observed",
+          "note": "Declared requires-python = '>=3.10'",
+          "file": "pyproject.toml",
+          "line": 4,
+          "excerpt": "requires-python = \">=3.10\""
+        }
+      ],
+      "remediation": "Update the documentation to Python 3.10+ or lower the declared constraint if the older versions are actually supported.",
+      "confidence": "HIGH",
+      "reproducibility": "Run `repotruth audit <path> --only RT003` (rule version 1.0.0). Open README.md:2 and compare it with the repository contents.",
+      "ai_notes": []
+    },
+    {
+      "id": "RT001-54c8af8313",
+      "rule_id": "RT001",
+      "rule_version": "1.0.0",
+      "severity": "MEDIUM",
+      "status": "CONTRADICTED",
+      "title": "Broken link: 'docs/nope.md' does not exist",
+      "explanation": "The documentation links to a path that is not in the repository.",
+      "file": "README.md",
+      "line": 4,
+      "subject": "docs/nope.md#x",
+      "expected": "'docs/nope.md' exists",
+      "observed": "No such file or directory",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "link in documentation",
+          "file": "README.md",
+          "line": 4,
+          "excerpt": "See [guide](docs/guide.md) and [missing](docs/nope.md#x)."
+        },
+        {
+          "kind": "observed",
+          "note": "Looked up 'docs/nope.md' in the repository index",
+          "file": null,
+          "line": null,
+          "excerpt": null
+        }
+      ],
+      "remediation": "Fix the link target, restore the missing file, or remove the stale link.",
+      "confidence": "HIGH",
+      "reproducibility": "Run `repotruth audit <path> --only RT001` (rule version 1.0.0). Check that 'docs/nope.md' exists relative to the repository root.",
+      "ai_notes": []
+    },
+    {
+      "id": "RT010-0cdd5ac80e",
+      "rule_id": "RT010",
+      "rule_version": "1.0.0",
+      "severity": "MEDIUM",
+      "status": "CONTRADICTED",
+      "title": "pytest target 'tests/' does not exist",
+      "explanation": "The documented pytest invocation names a path missing from the repository.",
+      "file": "README.md",
+      "line": 9,
+      "subject": "tests/",
+      "expected": "'tests/' exists",
+      "observed": "State: missing",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "Documented command",
+          "file": "README.md",
+          "line": 9,
+          "excerpt": "pytest tests/"
+        },
+        {
+          "kind": "observed",
+          "note": "Paths looked up: tests",
+          "file": null,
+          "line": null,
+          "excerpt": null
+        }
+      ],
+      "remediation": "Add the missing configuration or correct the documented test command.",
+      "confidence": "HIGH",
+      "reproducibility": "Run `repotruth audit <path> --only RT010` (rule version 1.0.0). Open README.md:9 and compare it with the repository contents.",
+      "ai_notes": []
+    },
+    {
+      "id": "RT002-46c082b75e",
+      "rule_id": "RT002",
+      "rule_version": "1.0.0",
+      "severity": "MEDIUM",
+      "status": "CONTRADICTED",
+      "title": "Referenced path 'src/pkg/cfg.yaml' does not exist",
+      "explanation": "The documentation mentions a path that is not in the repository.",
+      "file": "README.md",
+      "line": 12,
+      "subject": "src/pkg/cfg.yaml",
+      "expected": "'src/pkg/cfg.yaml' exists",
+      "observed": "No such file or directory",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "Inline code reference",
+          "file": "README.md",
+          "line": 12,
+          "excerpt": "Edit `src/pkg/cfg.yaml` and `config/settings.toml`. Run `demo --help`."
+        },
+        {
+          "kind": "observed",
+          "note": "Paths looked up: 'src/pkg/cfg.yaml'",
+          "file": null,
+          "line": null,
+          "excerpt": null
+        },
+        {
+          "kind": "inferred",
+          "note": "The code span was interpreted as a repository path because it is explicit or starts with an existing top-level entry.",
+          "file": null,
+          "line": null,
+          "excerpt": null
+        }
+      ],
+      "remediation": "Update the documentation to the correct path, add the missing file, or add the reference to rules.RT002.ignore_subjects if it is intentionally generated.",
+      "confidence": "MEDIUM",
+      "reproducibility": "Run `repotruth audit <path> --only RT002` (rule version 1.0.0). Check whether any of src/pkg/cfg.yaml exists.",
+      "ai_notes": []
+    },
+    {
+      "id": "RT002-735035b57c",
+      "rule_id": "RT002",
+      "rule_version": "1.0.0",
+      "severity": "LOW",
+      "status": "WARNING",
+      "title": "Referenced path 'config/settings.toml' does not exist",
+      "explanation": "The documentation mentions a path that is not in the repository. It may be a generated or example file name.",
+      "file": "README.md",
+      "line": 12,
+      "subject": "config/settings.toml",
+      "expected": "'config/settings.toml' exists",
+      "observed": "No such file or directory",
+      "evidence": [
+        {
+          "kind": "observed",
+          "note": "Inline code reference",
+          "file": "README.md",
+          "line": 12,
+          "excerpt": "Edit `src/pkg/cfg.yaml` and `config/settings.toml`. Run `demo --help`."
+        },
+        {
+          "kind": "observed",
+          "note": "Paths looked up: 'config/settings.toml'",
+          "file": null,
+          "line": null,
+          "excerpt": null
+        },
+        {
+          "kind": "inferred",
+          "note": "The code span was interpreted as a repository path because it has a recognised file extension.",
+          "file": null,
+          "line": null,
+          "excerpt": null
+        }
+      ],
+      "remediation": "Update the documentation to the correct path, add the missing file, or add the reference to rules.RT002.ignore_subjects if it is intentionally generated.",
+      "confidence": "LOW",
+      "reproducibility": "Run `repotruth audit <path> --only RT002` (rule version 1.0.0). Check whether any of config/settings.toml exists.",
+      "ai_notes": []
+    }
+  ]
+}

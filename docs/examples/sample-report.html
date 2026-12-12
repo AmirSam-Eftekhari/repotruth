@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-+fr4tDA7/sQIK6p5WshhxPw4ud6+w09D/QoxqCMCmxU='; script-src 'sha256-AXm9BX0VboLlGX683TXUG2FIrjNI6e/Poi63YU7OlvM='; base-uri 'none'; form-action 'none'">
+<title>RepoTruth report</title>
+<style>:root{--bg:#f6f7f9;--fg:#1c2330;--muted:#5b6578;--card:#fff;--line:#dde1e8;--accent:#2457d6;
+--c-ERROR:#b42318;--c-CONTRADICTED:#c4320a;--c-WARNING:#b54708;--c-UNVERIFIABLE:#175cd3;--c-VERIFIED:#067647;--c-NOT_APPLICABLE:#667085}
+@media(prefers-color-scheme:dark){:root{--bg:#0f141c;--fg:#e6e9ef;--muted:#9aa4b5;--card:#171e29;--line:#2a3342;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header,main{max-width:1100px;margin:0 auto;padding:16px}h1{margin:.2em 0}h2{margin-top:1.6em;font-size:1.15em}
+.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.card b{font-size:1.6em;display:block}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78em;font-weight:600;border:1px solid currentColor}
+.s-ERROR{color:var(--c-ERROR)}.s-CONTRADICTED{color:var(--c-CONTRADICTED)}.s-WARNING{color:var(--c-WARNING)}
+.s-UNVERIFIABLE{color:var(--c-UNVERIFIABLE)}.s-VERIFIED{color:var(--c-VERIFIED)}.s-NOT_APPLICABLE{color:var(--c-NOT_APPLICABLE)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.toolbar input,.toolbar select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+.toolbar input{flex:1;min-width:200px}
+details.finding{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:6px 12px}
+details.finding>summary{cursor:pointer;font-weight:600}details.finding[hidden]{display:none}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}dt{color:var(--muted)}dd{margin:0;word-break:break-word}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;overflow:auto;white-space:pre-wrap;margin:2px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.ev{margin:4px 0;padding-left:10px;border-left:3px solid var(--line)}.ev.inferred{border-left-color:var(--c-UNVERIFIABLE)}
+@media(max-width:600px){dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>RepoTruth report</h1>
+<p class="muted">Does your documentation agree with your code? &middot; schema 1.0 &middot; RepoTruth 0.1.0</p>
+<p><span class="badge s-CONTRADICTED">FAILED</span>
+9 failing of 10 findings</p>
+</header>
+<main>
+<h2>Summary</h2>
+<div class="cards">
+<div class="card"><b>0</b>INFO</div><div class="card"><b>1</b>LOW</div><div class="card"><b>4</b>MEDIUM</div><div class="card"><b>5</b>HIGH</div><div class="card"><b>0</b>CRITICAL</div></div>
+<h2>By status</h2>
+<div class="cards">
+<div class="card s-VERIFIED"><b>0</b>VERIFIED</div><div class="card s-CONTRADICTED"><b>8</b>CONTRADICTED</div><div class="card s-UNVERIFIABLE"><b>0</b>UNVERIFIABLE</div><div class="card s-WARNING"><b>1</b>WARNING</div><div class="card s-ERROR"><b>1</b>ERROR</div><div class="card s-NOT_APPLICABLE"><b>0</b>NOT_APPLICABLE</div></div>
+
+<h2>Findings</h2>
+<div class="toolbar">
+<input id="q" type="search" placeholder="Search findings, files, rules..." aria-label="Search findings">
+<select id="f-sev" aria-label="Filter by severity"><option value="">All severities</option><option>INFO</option><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select>
+<select id="f-status" aria-label="Filter by status"><option value="">All statuses</option><option>VERIFIED</option><option>CONTRADICTED</option><option>UNVERIFIABLE</option><option>WARNING</option><option>ERROR</option><option>NOT_APPLICABLE</option></select>
+<button id="expand" type="button">Expand all</button><button id="collapse" type="button">Collapse all</button>
+</div>
+<p class="muted" id="count"></p>
+<details class="finding" data-severity="HIGH" data-status="ERROR" data-search="rt005-40da4d64c7 rt005 invalid requirement &#39;bad req!!&#39; requirements-dev.txt bad req!!">
+<summary><span class="badge s-ERROR">ERROR</span> <span class="badge">HIGH</span> RT005 &mdash; Invalid requirement &#39;bad req!!&#39; <span class="muted">(requirements-dev.txt:2)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT005-40da4d64c7</code> (rule RT005 v1.0.0)</dd>
+<dt>Explanation</dt><dd>pip and build tools will reject this declaration: Expected semicolon (after name with no version specifier) or end
+    bad req!!
+        ^</dd>
+<dt>Expected</dt><dd>A valid PEP 508 requirement</dd>
+<dt>Observed</dt><dd>bad req!!</dd>
+<dt>Confidence</dt><dd>HIGH</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: Invalid requirement declaration <code>requirements-dev.txt:2</code><pre>bad req!!</pre></div></dd>
+<dt>Suggested fix</dt><dd>Correct the requirement string to valid PEP 508 syntax.</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT005` (rule version 1.0.0). Open requirements-dev.txt:2 and compare it with the repository contents.</dd>
+</dl>
+</details>
+<details class="finding" data-severity="HIGH" data-status="CONTRADICTED" data-search="rt004-cc51a24300 rt004 documented requirements file &#39;requirements.txt&#39; not found readme.md -r requirements.txt">
+<summary><span class="badge s-CONTRADICTED">CONTRADICTED</span> <span class="badge">HIGH</span> RT004 &mdash; Documented requirements file &#39;requirements.txt&#39; not found <span class="muted">(README.md:7)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT004-cc51a24300</code> (rule RT004 v1.0.0)</dd>
+<dt>Explanation</dt><dd>&#39;pip install -r&#39; would fail because the requirements file does not exist.</dd>
+<dt>Expected</dt><dd>&#39;requirements.txt&#39; exists</dd>
+<dt>Observed</dt><dd>State: missing</dd>
+<dt>Confidence</dt><dd>HIGH</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: Documented install command <code>README.md:7</code><pre>pip install -r requirements.txt</pre></div><div class="ev observed"><b>observed</b>: Paths looked up: &#39;requirements.txt&#39;</div></dd>
+<dt>Suggested fix</dt><dd>Correct the documented command, or add the missing requirements file, packaging metadata or optional-dependency group.</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT004` (rule version 1.0.0). Check whether requirements.txt exists.</dd>
+</dl>
+</details>
+<details class="finding" data-severity="HIGH" data-status="CONTRADICTED" data-search="rt004-e9489eab0b rt004 extra [docs] is not declared readme.md .[dev,docs]">
+<summary><span class="badge s-CONTRADICTED">CONTRADICTED</span> <span class="badge">HIGH</span> RT004 &mdash; Extra [docs] is not declared <span class="muted">(README.md:8)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT004-e9489eab0b</code> (rule RT004 v1.0.0)</dd>
+<dt>Explanation</dt><dd>pip would warn that the project does not provide this extra and skip it.</dd>
+<dt>Expected</dt><dd>Extras docs in optional-dependencies / extras_require</dd>
+<dt>Observed</dt><dd>Declared extras: dev</dd>
+<dt>Confidence</dt><dd>HIGH</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: Documented install command <code>README.md:8</code><pre>pip install -e .[dev,docs]</pre></div><div class="ev observed"><b>observed</b>: Packaging metadata found <code>pyproject.toml</code></div><div class="ev inferred"><b>inferred</b>: Extra names are compared after PEP 503 normalisation.</div></dd>
+<dt>Suggested fix</dt><dd>Declare the extra under [project.optional-dependencies] or fix the command.</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT004` (rule version 1.0.0). Open README.md:8 and compare it with the repository contents.</dd>
+</dl>
+</details>
+<details class="finding" data-severity="HIGH" data-status="CONTRADICTED" data-search="rt014-6ad7c16bca rt014 entry point &#39;demo&#39; targets missing module &#39;pkg.cli&#39; pyproject.toml pkg.cli:main">
+<summary><span class="badge s-CONTRADICTED">CONTRADICTED</span> <span class="badge">HIGH</span> RT014 &mdash; Entry point &#39;demo&#39; targets missing module &#39;pkg.cli&#39; <span class="muted">(pyproject.toml:10)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT014-6ad7c16bca</code> (rule RT014 v1.0.0)</dd>
+<dt>Explanation</dt><dd>The console script would fail on import because the module is absent.</dd>
+<dt>Expected</dt><dd>One of pkg/cli.py, pkg/cli/__init__.py, src/pkg/cli.py, src/pkg/cli/__init__.py exists</dd>
+<dt>Observed</dt><dd>Module file not found</dd>
+<dt>Confidence</dt><dd>MEDIUM</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: Entry point demo = pkg.cli:main <code>pyproject.toml:10</code><pre>demo = &#34;pkg.cli:main&#34;</pre></div><div class="ev observed"><b>observed</b>: Searched pkg/cli.py, pkg/cli/__init__.py, src/pkg/cli.py, src/pkg/cli/__init__.py</div></dd>
+<dt>Suggested fix</dt><dd>Fix the entry-point target or add the module (check src/ layout).</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT014` (rule version 1.0.0). Open pyproject.toml:10 and compare it with the repository contents.</dd>
+</dl>
+</details>
+<details class="finding" data-severity="HIGH" data-status="CONTRADICTED" data-search="rt013-b80498e884 rt013 conflicting constraints for &#39;requests&#39; requirements-dev.txt requests">
+<summary><span class="badge s-CONTRADICTED">CONTRADICTED</span> <span class="badge">HIGH</span> RT013 &mdash; Conflicting constraints for &#39;requests&#39; <span class="muted">(requirements-dev.txt:1)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT013-b80498e884</code> (rule RT013 v1.0.0)</dd>
+<dt>Explanation</dt><dd>&#39;&gt;=2.31&#39; in pyproject.toml and &#39;==2.0&#39; in requirements-dev.txt cannot both be satisfied.</dd>
+<dt>Expected</dt><dd>Compatible constraints</dd>
+<dt>Observed</dt><dd>&gt;=2.31 vs ==2.0</dd>
+<dt>Confidence</dt><dd>HIGH</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: First declaration <code>pyproject.toml:5</code><pre>dependencies = [&#34;requests&gt;=2.31&#34;]</pre></div><div class="ev observed"><b>observed</b>: Conflicting declaration <code>requirements-dev.txt:1</code><pre>requests==2.0</pre></div></dd>
+<dt>Suggested fix</dt><dd>Make the constraints agree, ideally by declaring each dependency once.</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT013` (rule version 1.0.0). Open requirements-dev.txt:1 and compare it with the repository contents.</dd>
+</dl>
+</details>
+<details class="finding" data-severity="MEDIUM" data-status="CONTRADICTED" data-search="rt003-9a07638a7d rt003 docs say python 3.8+ but the package requires 3.10+ readme.md python&gt;=3.8">
+<summary><span class="badge s-CONTRADICTED">CONTRADICTED</span> <span class="badge">MEDIUM</span> RT003 &mdash; Docs say Python 3.8+ but the package requires 3.10+ <span class="muted">(README.md:2)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT003-9a07638a7d</code> (rule RT003 v1.0.0)</dd>
+<dt>Explanation</dt><dd>The documentation promises support for Python 3.8, but requires-python &#39;&gt;=3.10&#39; rejects versions below 3.10.</dd>
+<dt>Expected</dt><dd>Minimum Python 3.8 (documentation)</dd>
+<dt>Observed</dt><dd>Minimum Python 3.10 (&gt;=3.10)</dd>
+<dt>Confidence</dt><dd>HIGH</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: Documentation states Python 3.8+ <code>README.md:2</code><pre>Requires Python 3.8+.</pre></div><div class="ev observed"><b>observed</b>: Declared requires-python = &#39;&gt;=3.10&#39; <code>pyproject.toml:4</code><pre>requires-python = &#34;&gt;=3.10&#34;</pre></div></dd>
+<dt>Suggested fix</dt><dd>Update the documentation to Python 3.10+ or lower the declared constraint if the older versions are actually supported.</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT003` (rule version 1.0.0). Open README.md:2 and compare it with the repository contents.</dd>
+</dl>
+</details>
+<details class="finding" data-severity="MEDIUM" data-status="CONTRADICTED" data-search="rt001-54c8af8313 rt001 broken link: &#39;docs/nope.md&#39; does not exist readme.md docs/nope.md#x">
+<summary><span class="badge s-CONTRADICTED">CONTRADICTED</span> <span class="badge">MEDIUM</span> RT001 &mdash; Broken link: &#39;docs/nope.md&#39; does not exist <span class="muted">(README.md:4)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT001-54c8af8313</code> (rule RT001 v1.0.0)</dd>
+<dt>Explanation</dt><dd>The documentation links to a path that is not in the repository.</dd>
+<dt>Expected</dt><dd>&#39;docs/nope.md&#39; exists</dd>
+<dt>Observed</dt><dd>No such file or directory</dd>
+<dt>Confidence</dt><dd>HIGH</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: link in documentation <code>README.md:4</code><pre>See [guide](docs/guide.md) and [missing](docs/nope.md#x).</pre></div><div class="ev observed"><b>observed</b>: Looked up &#39;docs/nope.md&#39; in the repository index</div></dd>
+<dt>Suggested fix</dt><dd>Fix the link target, restore the missing file, or remove the stale link.</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT001` (rule version 1.0.0). Check that &#39;docs/nope.md&#39; exists relative to the repository root.</dd>
+</dl>
+</details>
+<details class="finding" data-severity="MEDIUM" data-status="CONTRADICTED" data-search="rt010-0cdd5ac80e rt010 pytest target &#39;tests/&#39; does not exist readme.md tests/">
+<summary><span class="badge s-CONTRADICTED">CONTRADICTED</span> <span class="badge">MEDIUM</span> RT010 &mdash; pytest target &#39;tests/&#39; does not exist <span class="muted">(README.md:9)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT010-0cdd5ac80e</code> (rule RT010 v1.0.0)</dd>
+<dt>Explanation</dt><dd>The documented pytest invocation names a path missing from the repository.</dd>
+<dt>Expected</dt><dd>&#39;tests/&#39; exists</dd>
+<dt>Observed</dt><dd>State: missing</dd>
+<dt>Confidence</dt><dd>HIGH</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: Documented command <code>README.md:9</code><pre>pytest tests/</pre></div><div class="ev observed"><b>observed</b>: Paths looked up: tests</div></dd>
+<dt>Suggested fix</dt><dd>Add the missing configuration or correct the documented test command.</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT010` (rule version 1.0.0). Open README.md:9 and compare it with the repository contents.</dd>
+</dl>
+</details>
+<details class="finding" data-severity="MEDIUM" data-status="CONTRADICTED" data-search="rt002-46c082b75e rt002 referenced path &#39;src/pkg/cfg.yaml&#39; does not exist readme.md src/pkg/cfg.yaml">
+<summary><span class="badge s-CONTRADICTED">CONTRADICTED</span> <span class="badge">MEDIUM</span> RT002 &mdash; Referenced path &#39;src/pkg/cfg.yaml&#39; does not exist <span class="muted">(README.md:12)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT002-46c082b75e</code> (rule RT002 v1.0.0)</dd>
+<dt>Explanation</dt><dd>The documentation mentions a path that is not in the repository.</dd>
+<dt>Expected</dt><dd>&#39;src/pkg/cfg.yaml&#39; exists</dd>
+<dt>Observed</dt><dd>No such file or directory</dd>
+<dt>Confidence</dt><dd>MEDIUM</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: Inline code reference <code>README.md:12</code><pre>Edit `src/pkg/cfg.yaml` and `config/settings.toml`. Run `demo --help`.</pre></div><div class="ev observed"><b>observed</b>: Paths looked up: &#39;src/pkg/cfg.yaml&#39;</div><div class="ev inferred"><b>inferred</b>: The code span was interpreted as a repository path because it is explicit or starts with an existing top-level entry.</div></dd>
+<dt>Suggested fix</dt><dd>Update the documentation to the correct path, add the missing file, or add the reference to rules.RT002.ignore_subjects if it is intentionally generated.</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT002` (rule version 1.0.0). Check whether any of src/pkg/cfg.yaml exists.</dd>
+</dl>
+</details>
+<details class="finding" data-severity="LOW" data-status="WARNING" data-search="rt002-735035b57c rt002 referenced path &#39;config/settings.toml&#39; does not exist readme.md config/settings.toml">
+<summary><span class="badge s-WARNING">WARNING</span> <span class="badge">LOW</span> RT002 &mdash; Referenced path &#39;config/settings.toml&#39; does not exist <span class="muted">(README.md:12)</span></summary>
+<dl>
+<dt>Finding ID</dt><dd><code>RT002-735035b57c</code> (rule RT002 v1.0.0)</dd>
+<dt>Explanation</dt><dd>The documentation mentions a path that is not in the repository. It may be a generated or example file name.</dd>
+<dt>Expected</dt><dd>&#39;config/settings.toml&#39; exists</dd>
+<dt>Observed</dt><dd>No such file or directory</dd>
+<dt>Confidence</dt><dd>LOW</dd>
+<dt>Evidence</dt><dd>
+<div class="ev observed"><b>observed</b>: Inline code reference <code>README.md:12</code><pre>Edit `src/pkg/cfg.yaml` and `config/settings.toml`. Run `demo --help`.</pre></div><div class="ev observed"><b>observed</b>: Paths looked up: &#39;config/settings.toml&#39;</div><div class="ev inferred"><b>inferred</b>: The code span was interpreted as a repository path because it has a recognised file extension.</div></dd>
+<dt>Suggested fix</dt><dd>Update the documentation to the correct path, add the missing file, or add the reference to rules.RT002.ignore_subjects if it is intentionally generated.</dd><dt>Reproduce</dt><dd>Run `repotruth audit &lt;path&gt; --only RT002` (rule version 1.0.0). Check whether any of config/settings.toml exists.</dd>
+</dl>
+</details>
+
+<h2>Rule breakdown</h2>
+<table><thead><tr><th>Rule</th><th>Name</th><th>Version</th><th>Run</th><th>Findings</th></tr></thead><tbody>
+<tr><td>RT001</td><td>broken-internal-link</td><td>1.0.0</td><td>ran</td><td>1</td></tr><tr><td>RT002</td><td>missing-referenced-path</td><td>1.0.0</td><td>ran</td><td>2</td></tr><tr><td>RT003</td><td>python-version-claim</td><td>1.0.0</td><td>ran</td><td>1</td></tr><tr><td>RT004</td><td>install-command-target</td><td>1.0.0</td><td>ran</td><td>2</td></tr><tr><td>RT005</td><td>invalid-requirement</td><td>1.0.0</td><td>ran</td><td>1</td></tr><tr><td>RT006</td><td>missing-dependency-manifest</td><td>1.0.0</td><td>ran</td><td>0</td></tr><tr><td>RT007</td><td>unavailable-local-dependency</td><td>1.0.0</td><td>ran</td><td>0</td></tr><tr><td>RT008</td><td>unanalyzable-file</td><td>1.0.0</td><td>ran</td><td>0</td></tr><tr><td>RT009</td><td>documented-config-key</td><td>1.0.0</td><td>not_applicable</td><td>0</td></tr><tr><td>RT010</td><td>test-command-consistency</td><td>1.0.0</td><td>ran</td><td>1</td></tr><tr><td>RT011</td><td>cli-command-consistency</td><td>1.0.0</td><td>ran</td><td>0</td></tr><tr><td>RT012</td><td>documented-version-pin</td><td>1.0.0</td><td>not_applicable</td><td>0</td></tr><tr><td>RT013</td><td>manifest-constraint-conflict</td><td>1.0.0</td><td>ran</td><td>1</td></tr><tr><td>RT014</td><td>project-metadata-reference</td><td>1.0.0</td><td>ran</td><td>1</td></tr><tr><td>RT015</td><td>obsolete-documentation-reference</td><td>1.0.0</td><td>ran</td><td>0</td></tr></tbody></table>
+
+<h2>File breakdown</h2>
+<table><thead><tr><th>File</th><th>Findings</th></tr></thead><tbody>
+<tr><td><code>README.md</code></td><td>7</td></tr><tr><td><code>pyproject.toml</code></td><td>1</td></tr><tr><td><code>requirements-dev.txt</code></td><td>2</td></tr></tbody></table>
+
+<h2>Scan metadata</h2>
+<dl>
+<dt>Root</dt><dd><code>demo-repo</code></dd>
+<dt>Started</dt><dd>2026-12-11T20:42:39+00:00 (0.0s)</dd>
+<dt>Platform</dt><dd>(redacted), Python 3.13.18</dd>
+<dt>Strict mode</dt><dd>False</dd>
+<dt>Config</dt><dd>(defaults)</dd>
+<dt>Files indexed</dt><dd>5 files, 3 directories, 2 documents, 2 manifests</dd>
+<dt>Claims checked</dt><dd>constraint_conflicts=1, declared_requirements=4, files_parsed=3, install_commands=2, links=2, metadata_references=2, path_references=2, python_version_claims=1, test_commands=1</dd>
+</dl>
+</main>
+<script>(function(){
+var q=document.getElementById("q"),sev=document.getElementById("f-sev"),st=document.getElementById("f-status"),
+cnt=document.getElementById("count"),items=Array.prototype.slice.call(document.querySelectorAll("details.finding"));
+function apply(){var t=q.value.toLowerCase(),n=0;
+items.forEach(function(el){var ok=(!sev.value||el.dataset.severity===sev.value)&&(!st.value||el.dataset.status===st.value)&&
+(!t||el.dataset.search.indexOf(t)!==-1);el.hidden=!ok;if(ok)n++;});cnt.textContent=n+" of "+items.length+" shown";}
+[q,sev,st].forEach(function(e){e.addEventListener("input",apply);});
+document.getElementById("expand").addEventListener("click",function(){items.forEach(function(e){if(!e.hidden)e.open=true;});});
+document.getElementById("collapse").addEventListener("click",function(){items.forEach(function(e){e.open=false;});});
+apply();})();
+</script>
+</body>
+</html>

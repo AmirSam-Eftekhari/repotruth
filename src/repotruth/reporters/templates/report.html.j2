@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src '{{ css_hash }}'; script-src '{{ js_hash }}'; base-uri 'none'; form-action 'none'">
+<title>RepoTruth report</title>
+<style>{{ css|safe }}</style>
+</head>
+<body>
+<header>
+<h1>RepoTruth report</h1>
+<p class="muted">Does your documentation agree with your code? &middot; schema {{ report.schema_version }} &middot; RepoTruth {{ report.tool.version }}</p>
+<p><span class="badge {{ 's-VERIFIED' if report.summary.passed else 's-CONTRADICTED' }}">{{ 'PASSED' if report.summary.passed else 'FAILED' }}</span>
+{{ report.summary.failing_findings }} failing of {{ report.summary.total_findings }} findings</p>
+</header>
+<main>
+<h2>Summary</h2>
+<div class="cards">
+{% for name, n in report.summary.by_severity.items() %}<div class="card"><b>{{ n }}</b>{{ name }}</div>{% endfor %}
+</div>
+<h2>By status</h2>
+<div class="cards">
+{% for name, n in report.summary.by_status.items() %}<div class="card s-{{ name }}"><b>{{ n }}</b>{{ name }}</div>{% endfor %}
+</div>
+
+<h2>Findings</h2>
+<div class="toolbar">
+<input id="q" type="search" placeholder="Search findings, files, rules..." aria-label="Search findings">
+<select id="f-sev" aria-label="Filter by severity"><option value="">All severities</option>{% for name in report.summary.by_severity %}<option>{{ name }}</option>{% endfor %}</select>
+<select id="f-status" aria-label="Filter by status"><option value="">All statuses</option>{% for name in report.summary.by_status %}<option>{{ name }}</option>{% endfor %}</select>
+<button id="expand" type="button">Expand all</button><button id="collapse" type="button">Collapse all</button>
+</div>
+<p class="muted" id="count"></p>
+{% for f in report.findings %}
+<details class="finding" data-severity="{{ f.severity.value }}" data-status="{{ f.status.value }}" data-search="{{ (f.id ~ ' ' ~ f.rule_id ~ ' ' ~ f.title ~ ' ' ~ (f.file or '') ~ ' ' ~ (f.subject or ''))|lower }}">
+<summary><span class="badge s-{{ f.status.value }}">{{ f.status.value }}</span> <span class="badge">{{ f.severity.value }}</span> {{ f.rule_id }} &mdash; {{ f.title }}{% if f.file %} <span class="muted">({{ f.file }}{% if f.line %}:{{ f.line }}{% endif %})</span>{% endif %}</summary>
+<dl>
+<dt>Finding ID</dt><dd><code>{{ f.id }}</code> (rule {{ f.rule_id }} v{{ f.rule_version }})</dd>
+<dt>Explanation</dt><dd>{{ f.explanation }}</dd>
+<dt>Expected</dt><dd>{{ f.expected }}</dd>
+<dt>Observed</dt><dd>{{ f.observed }}</dd>
+<dt>Confidence</dt><dd>{{ f.confidence.value }}</dd>
+<dt>Evidence</dt><dd>
+{% for e in f.evidence %}<div class="ev {{ e.kind.value }}"><b>{{ e.kind.value }}</b>: {{ e.note }}{% if e.file %} <code>{{ e.file }}{% if e.line %}:{{ e.line }}{% endif %}</code>{% endif %}{% if e.excerpt %}<pre>{{ e.excerpt }}</pre>{% endif %}</div>{% endfor %}
+</dd>
+{% if f.remediation %}<dt>Suggested fix</dt><dd>{{ f.remediation }}</dd>{% endif %}
+<dt>Reproduce</dt><dd>{{ f.reproducibility }}</dd>
+{% for note in f.ai_notes %}<dt>{{ note.label }}</dt><dd>{{ note.text }} <span class="muted">({{ note.provider }})</span></dd>{% endfor %}
+</dl>
+</details>
+{% else %}<p>No findings.</p>{% endfor %}
+
+<h2>Rule breakdown</h2>
+<table><thead><tr><th>Rule</th><th>Name</th><th>Version</th><th>Run</th><th>Findings</th></tr></thead><tbody>
+{% for r in report.rules %}<tr><td>{{ r.rule_id }}</td><td>{{ r.name }}</td><td>{{ r.version }}</td><td>{{ r.status }}{% if r.error %}: {{ r.error }}{% endif %}</td><td>{{ r.findings }}</td></tr>{% endfor %}
+</tbody></table>
+
+<h2>File breakdown</h2>
+<table><thead><tr><th>File</th><th>Findings</th></tr></thead><tbody>
+{% for name, n in report.summary.by_file.items() %}<tr><td><code>{{ name }}</code></td><td>{{ n }}</td></tr>{% else %}<tr><td colspan="2">None</td></tr>{% endfor %}
+</tbody></table>
+
+<h2>Scan metadata</h2>
+{% set m = report.metadata %}
+<dl>
+<dt>Root</dt><dd><code>{{ m.root }}</code></dd>
+<dt>Started</dt><dd>{{ m.started_at }} ({{ m.duration_seconds }}s)</dd>
+<dt>Platform</dt><dd>{{ m.platform }}, Python {{ m.python_version }}</dd>
+<dt>Strict mode</dt><dd>{{ m.strict }}</dd>
+<dt>Config</dt><dd>{{ m.config_source or '(defaults)' }}</dd>
+{% if m.git %}<dt>Git</dt><dd>{{ m.git.branch or ('detached' if m.git.detached else 'unknown') }} {{ m.git.commit or '' }}</dd>{% endif %}
+<dt>Files indexed</dt><dd>{{ m.stats.files_indexed }} files, {{ m.stats.directories_indexed }} directories, {{ m.stats.markdown_documents }} documents, {{ m.stats.manifests_parsed }} manifests</dd>
+<dt>Claims checked</dt><dd>{% for k, v in m.stats.claims_checked.items() %}{{ k }}={{ v }}{% if not loop.last %}, {% endif %}{% else %}none{% endfor %}</dd>
+</dl>
+{% if m.notes %}<h2>Notes</h2><ul>{% for n in m.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+{% if m.skipped %}<details><summary>{{ m.skipped|length }} skipped entries</summary><table><tbody>{% for s in m.skipped %}<tr><td><code>{{ s.path }}</code></td><td>{{ s.reason }}</td></tr>{% endfor %}</tbody></table></details>{% endif %}
+</main>
+<script>{{ js|safe }}</script>
+</body>
+</html>
