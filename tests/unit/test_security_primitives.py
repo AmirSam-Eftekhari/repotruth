@@ -48,6 +48,9 @@ def test_destination_parts() -> None:
         ("", "../x", None),
         ("docs", "../../x", None),
         ("a/b", "../../c", "c"),
+        ("..", "2", None),
+        ("docs", "../2", "2"),
+        ("docs", "../../2", None),
     ],
 )
 def test_resolve_reference(base: str, ref: str, expected: str | None) -> None:

@@ -89,7 +89,21 @@ def resolve_reference(base_dir: str, ref: str, *, root_relative: bool = False) -
     ``..`` segments are collapsed lexically. If they would climb above the
     repository root, ``escapes_root`` is True and ``rel`` is None.
     """
-    parts: list[str] = [] if root_relative or not base_dir else base_dir.split("/")
+    parts: list[str] = []
+
+    # Resolve the base directory first; it must also remain inside the root.
+    if not root_relative:
+        for segment in base_dir.split("/"):
+            if segment in ("", "."):
+                continue
+            if segment == "..":
+                if not parts:
+                    return ResolvedPath(None, True)
+                parts.pop()
+            else:
+                parts.append(segment)
+
+    # Then resolve the reference against the validated base.
     for segment in ref.split("/"):
         if segment in ("", "."):
             continue
@@ -99,6 +113,7 @@ def resolve_reference(base_dir: str, ref: str, *, root_relative: bool = False) -
             parts.pop()
         else:
             parts.append(segment)
+
     return ResolvedPath("/".join(parts), False)
 
 
