@@ -18,7 +18,7 @@ def rule_reference() -> str:
         "",
         "Every rule has a stable ID and a version. Findings are `VERIFIED`, `CONTRADICTED`,",
         "`UNVERIFIABLE`, `WARNING`, `ERROR` or `NOT_APPLICABLE` (see `output-schema.md`).",
-        "Disable a rule with `[rules] disable = [\"RT015\"]`, its group flag, or `[rules.RT015] enabled = false`.",
+        'Disable a rule with `[rules] disable = ["RT015"]`, its group flag, or `[rules.RT015] enabled = false`.',
         "",
     ]
     for meta in [r.meta for r in all_rules()] + [VERIFICATION_RULE]:
@@ -27,7 +27,8 @@ def rule_reference() -> str:
             "",
             f"- **Version:** {meta.version}",
             f"- **Default severity:** {meta.severity.value}",
-            f"- **Config group:** `{meta.group}`" + (" (opt-in, never run by `audit`)" if meta.execution == "command" else ""),
+            f"- **Config group:** `{meta.group}`"
+            + (" (opt-in, never run by `audit`)" if meta.execution == "command" else ""),
             f"- **Applies to:** {', '.join(f'`{a}`' for a in meta.applies_to)}",
             "",
             meta.description,
@@ -41,7 +42,11 @@ def rule_reference() -> str:
 
 
 if __name__ == "__main__":
-    (ROOT / "docs" / "rule-reference.md").write_text(rule_reference(), encoding="utf-8", newline="\n")
+    (ROOT / "docs" / "rule-reference.md").write_text(
+        rule_reference(), encoding="utf-8", newline="\n"
+    )
     schema = json.dumps(report_json_schema(), indent=2, sort_keys=True) + "\n"
-    (ROOT / "src/repotruth/schemas/report-1.0.json").write_text(schema, encoding="utf-8", newline="\n")
+    (ROOT / "src/repotruth/schemas/report-1.0.json").write_text(
+        schema, encoding="utf-8", newline="\n"
+    )
     print("regenerated docs/rule-reference.md and report-1.0.json")
