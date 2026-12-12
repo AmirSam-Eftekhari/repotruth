@@ -116,7 +116,12 @@ def _drain(stream: IO[bytes], limit: int, sink: list[bytes], flag: list[bool]) -
 def _kill(proc: subprocess.Popen[bytes]) -> None:
     with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
         if os.name == "posix":
-            os.killpg(proc.pid, signal.SIGKILL)
+            killpg = getattr(os, "killpg", None)
+            sigkill = getattr(signal, "SIGKILL", None)
+            if killpg is not None and sigkill is not None:
+                killpg(proc.pid, sigkill)
+            else:
+                proc.kill()
         else:
             proc.kill()
 
