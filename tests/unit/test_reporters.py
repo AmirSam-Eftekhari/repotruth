@@ -77,9 +77,17 @@ def test_html_escapes_hostile_repository_content(audit) -> None:  # type: ignore
 
 
 def test_html_escapes_in_filenames_and_metadata(audit, make_repo) -> None:  # type: ignore[no-untyped-def]
-    report = audit({"R&D <b>.md": "[x](missing.md)\n"})
+    filename = "R&D <b>.md"
+    if __import__("os").name == "nt":
+        filename = "R&D ampersand.md"
+    report = audit({filename: "[x](missing.md)\n"})
     html = render_html(report)
-    assert "R&amp;D &lt;b&gt;.md" in html and "R&D <b>.md" not in html
+    if __import__("os").name == "nt":
+        assert "R&amp;D ampersand.md" in html
+        assert "R&D ampersand.md" not in html
+    else:
+        assert "R&amp;D &lt;b&gt;.md" in html
+        assert "R&D <b>.md" not in html
 
 
 def test_write_report_file_atomic_and_errors(tmp_path: Path, audit) -> None:  # type: ignore[no-untyped-def]

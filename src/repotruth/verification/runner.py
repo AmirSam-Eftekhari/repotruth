@@ -13,7 +13,7 @@ import contextlib
 import os
 import shutil
 import signal
-import subprocess
+import subprocess  # nosec B404 - required for opt-in command verification.
 import sys
 import threading
 import time
@@ -129,7 +129,7 @@ def run_command(
     new_session = os.name == "posix"
     flags = 0 if new_session else getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
     try:
-        proc = subprocess.Popen(
+        proc = subprocess.Popen(  # nosec B603 - shell=False; arguments are passed without shell interpretation.
             argv,
             cwd=workdir,
             env=build_env(workdir, home),
@@ -148,7 +148,10 @@ def run_command(
     out: list[bytes] = []
     err: list[bytes] = []
     cut = [False]
-    assert proc.stdout is not None and proc.stderr is not None
+    if proc.stdout is None or proc.stderr is None:
+        proc.kill()
+        proc.wait()
+        raise RuntimeError("Subprocess pipes were not created.")
     threads = [
         threading.Thread(
             target=_drain, args=(proc.stdout, max_output_bytes, out, cut), daemon=True
